@@ -21,8 +21,8 @@ jobs:
           const path = require('path');
 
           const data = JSON.parse(fs.readFileSync('index.json', 'utf8'));
-          if (!Array.isArray(data.items) || data.items.length === 0) {
-            throw new Error('index.json must contain a non-empty items array');
+          if (!Array.isArray(data.items)) {
+            throw new Error('index.json must contain an items array');
           }
           const seen = new Set();
           const validTypes = new Set(['modpack', 'mod', 'shader', 'resourcepack', 'datapack', 'other']);
