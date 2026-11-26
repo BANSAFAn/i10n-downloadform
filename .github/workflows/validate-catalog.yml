@@ -1,0 +1,47 @@
+name: Validate i10n-downloadform Catalog
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate index.json & pack files
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const crypto = require('crypto');
+          const path = require('path');
+
+          const data = JSON.parse(fs.readFileSync('index.json', 'utf8'));
+          if (!Array.isArray(data.items) || data.items.length === 0) {
+            throw new Error('index.json must contain a non-empty items array');
+          }
+          const seen = new Set();
+          const validTypes = new Set(['modpack', 'mod', 'shader', 'resourcepack', 'datapack', 'other']);
+          const validTargets = new Set(['resourcepacks', 'shaderpacks', 'datapacks', 'mods', 'config']);
+
+          for (const item of data.items) {
+            if (!item.id || seen.has(item.id)) throw new Error('Invalid or duplicate id: ' + item.id);
+            seen.add(item.id);
+            if (!validTypes.has(item.targetType)) throw new Error('Invalid targetType for ' + item.id);
+            if (!validTargets.has(item.installTarget)) throw new Error('Invalid installTarget for ' + item.id);
+            if (!item.fileName || !item.downloadUrl) throw new Error('Missing fileName/downloadUrl for ' + item.id);
+            if (item.localPath) {
+              if (!fs.existsSync(item.localPath)) throw new Error('Missing file: ' + item.localPath);
+              const buf = fs.readFileSync(item.localPath);
+              const hash = crypto.createHash('sha256').update(buf).digest('hex');
+              if (item.sha256 && item.sha256 !== hash) {
+                throw new Error(`SHA256 mismatch for ${item.id}: expected ${item.sha256}, got ${hash}`);
+              }
+            }
+          }
+          console.log(`Validated ${data.items.length} translation packs successfully.`);
+          EOF
