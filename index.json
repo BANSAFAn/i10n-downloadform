@@ -1,5 +1,27 @@
 {
   "schemaVersion": 1,
   "server": "i10n-downloadform",
-  "items": []
+  "items": [
+    {
+      "id": "liminal-industries-uk",
+      "name": "Liminal Industries — Український переклад",
+      "targetType": "modpack",
+      "targetProject": "Liminal Industries",
+      "gameVersion": "1.20.1",
+      "language": "uk",
+      "version": "1.0.0",
+      "author": "MeowLab",
+      "installTarget": "instance",
+      "format": "meowing",
+      "fileName": "liminal-industries-uk.meowing",
+      "localPath": "packs/modpack/liminal-industries-uk/liminal-industries-uk.meowing",
+      "downloadUrl": "https://raw.githubusercontent.com/BANSAFAn/i10n-downloadform/main/packs/modpack/liminal-industries-uk/liminal-industries-uk.meowing",
+      "sha256": "ecdcfc6216e0450dd167d540d5f65c9f2f12cb9cfebcd8715c10fbb06cb0593a",
+      "sizeBytes": 49141,
+      "description": {
+        "uk": "Повний український переклад модпаку Liminal Industries (всі 7 глав FTB Quests, книги Patchouli Reality Frame та Summoning, кастомні предмети KubeJS). Надлегкий формат .meowing без зайвих файлів.",
+        "en": "Complete Ukrainian translation for the Liminal Industries modpack (all 7 FTB Quests chapters, Reality Frame & Summoning Patchouli books, custom KubeJS items) in ultra-compact .meowing format."
+      }
+    }
+  ]
 }
